@@ -54,10 +54,26 @@ The two flags are independent, and you need both to decide anything:
 | false | true | disabling saves real tokens |
 | false | false | disabling changes nothing |
 
-**Measured saving** on a model in the third-row case: 267 → 96 output tokens, **−64%**.
+**Measured saving**, same prompt, two calls per model differing only by
+`reasoning: {enabled: false}`:
+
+| Model | with reasoning | without | saving |
+|---|---|---|---|
+| `nvidia/nemotron-3-super-120b-a12b:free` | 166 | 99 | **−40%** |
+| `poolside/laguna-s-2.1:free` | 94 | 68 | **−28%** |
+
+A third model returned `429` on both calls — see the note below.
+
+The saving is real but **model-dependent**, so don't budget on a fixed ratio. Measure the models
+you actually use.
 
 **Fix:** read `supported_parameters` and the `reasoning` object per model, decide per call. Never
 globally.
+
+> **Side note on `:free` variants.** The `429` above is not an accident. Free model variants
+> saturate under concurrent load, which is why we do not use them for background work either — our
+> document-writing agent was moved off `:free` models for the same reason. They are fine to
+> experiment with, unreliable to depend on.
 
 ---
 
