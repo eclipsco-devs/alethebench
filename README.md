@@ -206,11 +206,12 @@ Two implementation notes that cost us time:
 
 ---
 
-## What's next in this repo
+## What's in this repo
 
-- **`/data`** — the debates behind these numbers, as JSONL
-- **`/scoring`** — both agreement scorers we run, and the variance of the LLM-judge one
-- **`/api`** — quickstart for Alethe's public API (21 endpoints, SSE streaming, mid-debate
+- **[`/data`](./data)** — **27 debates · 352 model messages · 29 distinct models**, as JSONL.
+  Run `python data/stats.py` to check every number in this README against the data itself.
+- **`/scoring`** *(next)* — both agreement scorers we run, and the variance of the LLM-judge one
+- **`/api`** *(next)* — quickstart for Alethe's public API (21 endpoints, SSE streaming, mid-debate
   injection, RAG memory)
 
 ---
